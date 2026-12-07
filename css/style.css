@@ -190,20 +190,20 @@ body::after {
 }
 
 /* ── Nav ─────────────────────────────────────────────────────── */
-nav {
+#nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   background: var(--nav-bg);
   border-bottom: 1px solid transparent;
   transition: border-color .3s, background .3s;
 }
-nav.scrolled { border-bottom-color: var(--border); background: var(--nav-bg-scrolled); }
-nav .container {
+#nav.scrolled { border-bottom-color: var(--border); background: var(--nav-bg-scrolled); }
+#nav .container {
   display: flex; align-items: center; justify-content: space-between;
   height: var(--nav-h);
   transition: height .3s var(--ease-out);
 }
-nav.compact .container { height: var(--nav-h-compact); }
+#nav.compact .container { height: var(--nav-h-compact); }
 .logo {
   font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em;
 }
@@ -894,3 +894,9 @@ html.js .reveal.visible { opacity: 1; transform: none; filter: blur(0); }
 }
 .page-btn:disabled { opacity: .35; cursor: default; }
 .page-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+/* ── Sous-pages : compensation de la nav fixe ────────────────── */
+body.subpage > section:first-of-type { padding-top: calc(var(--nav-h) + 64px); }
+@media (max-width: 860px) {
+  body.subpage > section:first-of-type { padding-top: calc(var(--nav-h) + 40px); }
+}

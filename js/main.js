@@ -121,17 +121,12 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', 'false');
 }));
 
-/* ═══ Lien actif selon la section visible ══════════════════════ */
-const sections = document.querySelectorAll('section[id]');
+/* ═══ Lien actif selon la page courante (site multi-pages) ═══ */
 const navAnchors = navLinks.querySelectorAll('a');
-const sectionSpy = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
-    }
-  });
-}, { rootMargin: '-40% 0px -55% 0px' });
-sections.forEach(s => sectionSpy.observe(s));
+const currentFile = location.pathname.split('/').pop() || 'index.html';
+navAnchors.forEach(a => {
+  if (a.getAttribute('href') === currentFile) a.classList.add('active');
+});
 
 /* ═══ Révélation au scroll (stagger) ═══════════════════════════ */
 const observer = new IntersectionObserver(entries => {
