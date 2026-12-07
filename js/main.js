@@ -14,7 +14,7 @@
    └────────────────────────────────────────────────────────────────┘ */
 'use strict';
 
-const FORMSPREE_ID = "";
+const FORMSPREE_ID = "xbgyjnrw";
 
 const EFFECTS = {
   loader: true,      // écran de chargement < 1 s avec le logo WG.
