@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://angewilfried05-spec.github.io/sitemap.xml

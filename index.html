@@ -3,11 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wilfried Gouré — Développeur Full-Stack</title>
-<meta name="description" content="Portfolio de Wilfried Gouré, développeur full-stack web & mobile en Côte d'Ivoire. Gestion d'incidents télécom, plateformes immobilières, applications métier.">
-<meta property="og:title" content="Wilfried Gouré — Développeur Full-Stack">
-<meta property="og:description" content="Développeur full-stack web & mobile — télécoms, immobilier, applications métier.">
+<title>Wilfried Gouré — Superviseur fibre optique &amp; Développeur Full-Stack</title>
+<meta name="description" content="Wilfried Gouré — superviseur fibre optique / génie civil sur le RNHD (ANSUT) et développeur full-stack web & mobile en Côte d'Ivoire. Outils métier télécom, plateformes web, applications mobiles.">
+<meta name="author" content="Wilfried Gouré">
+<meta name="keywords" content="développeur full-stack, fibre optique, OTDR, NOC, télécoms, Côte d'Ivoire, RNHD, ANSUT, React, Node.js, Flutter, Kotlin">
+<link rel="canonical" href="https://angewilfried05-spec.github.io/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#06090f">
+
+<!-- Open Graph — remplacez og-cover.png par une vraie capture 1200×630 -->
+<meta property="og:title" content="Wilfried Gouré — Superviseur fibre optique &amp; Développeur Full-Stack">
+<meta property="og:description" content="Superviseur fibre optique sur le RNHD et développeur des outils utilisés sur le terrain — télécoms, immobilier, applications métier.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://angewilfried05-spec.github.io/">
+<meta property="og:image" content="https://angewilfried05-spec.github.io/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_CI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wilfried Gouré — Développeur Full-Stack">
+<meta name="twitter:description" content="Superviseur fibre optique & développeur full-stack — télécoms, immobilier, applications métier.">
+<meta name="twitter:image" content="https://angewilfried05-spec.github.io/og-cover.png">
+
+<!-- Données structurées -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Wilfried Gouré",
+  "jobTitle": "Superviseur fibre optique / génie civil & Développeur full-stack",
+  "worksFor": { "@type": "Organization", "name": "RAKALL ITS" },
+  "address": { "@type": "PostalAddress", "addressCountry": "CI" },
+  "email": "mailto:goure_wilfried@live.fr",
+  "telephone": "+2250758652594",
+  "url": "https://angewilfried05-spec.github.io/",
+  "sameAs": [
+    "https://github.com/angewilfried05-spec",
+    "https://www.linkedin.com/in/ange-wilfried-gouree-00642a117"
+  ],
+  "knowsAbout": ["fibre optique", "OTDR", "supervision télécom", "développement web", "développement mobile", "Node.js", "React", "Flutter", "Kotlin", "PHP"]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -359,6 +396,139 @@
   }
   footer .heart { color: var(--accent); }
 
+  /* ── Nouveaux blocs ──────────────────── */
+  /* Skip link accessibilité */
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 200;
+    background: var(--accent); color: #171006; padding: 10px 18px;
+    font-weight: 600; border-radius: 0 0 10px 0;
+  }
+  .skip-link:focus { left: 0; }
+
+  /* Chiffres clés */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 44px; }
+  .stat { padding: 22px 20px; text-align: left; }
+  .stat .n {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+    color: var(--accent); letter-spacing: -.02em; line-height: 1.1;
+  }
+  .stat .l { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+  .stat .ph { color: rgba(245,165,36,.55); font-size: .7rem; display: block; margin-top: 4px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Parcours (timeline) */
+  .parcours { margin-top: 48px; }
+  .parcours h3 {
+    font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .timeline { position: relative; padding-left: 28px; display: flex; flex-direction: column; gap: 26px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+    width: 1px; background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    opacity: .5;
+  }
+  .tl-item { position: relative; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -26px; top: 7px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .tl-item .tl-when {
+    font-family: var(--font-display); font-size: .76rem; font-weight: 600;
+    color: var(--accent2); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .tl-item .tl-title { font-weight: 600; font-size: 1.02rem; margin: 3px 0 2px; }
+  .tl-item .tl-org { color: var(--text); font-size: .92rem; font-weight: 500; }
+  .tl-item p { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+  .tl-item .ph-tag {
+    display: inline-block; font-size: .68rem; color: rgba(245,165,36,.7);
+    border: 1px dashed rgba(245,165,36,.4); border-radius: 5px;
+    padding: 1px 7px; margin-left: 8px; vertical-align: middle;
+  }
+
+  /* Filtres projets */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 34px;
+  }
+  .filter-btn {
+    font-family: var(--font-display); font-size: .86rem; font-weight: 500;
+    padding: 8px 18px; border-radius: 999px; cursor: pointer;
+    background: rgba(255,255,255,.03); color: var(--muted);
+    border: 1px solid var(--border);
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .filter-btn.active {
+    color: #171006; background: var(--accent); border-color: var(--accent);
+    font-weight: 600;
+  }
+  .filter-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+  /* Capture projet (placeholder) */
+  .shot {
+    aspect-ratio: 16 / 9; border-radius: 10px;
+    border: 1px dashed rgba(255,255,255,.18);
+    background:
+      linear-gradient(135deg, rgba(245,165,36,.05), rgba(45,212,191,.05)),
+      rgba(255,255,255,.02);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: .82rem; text-align: center;
+    padding: 12px; overflow: hidden;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+  .shot small { display: block; font-size: .68rem; opacity: .65; margin-top: 4px; font-family: monospace; }
+
+  /* Ligne résultat + actions projet */
+  .result {
+    font-size: .88rem; color: var(--text);
+    border-left: 2px solid var(--accent); padding-left: 12px;
+  }
+  .result strong { color: var(--accent); font-family: var(--font-display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .result .ph-tag {
+    font-size: .68rem; color: rgba(245,165,36,.7);
+    border: 1px dashed rgba(245,165,36,.4); border-radius: 5px; padding: 1px 7px;
+  }
+  .proj-actions { display: flex; gap: 9px; margin-top: 4px; }
+  .btn-mini {
+    font-family: var(--font-display); font-size: .82rem; font-weight: 600;
+    padding: 8px 16px; border-radius: 8px;
+    border: 1px solid var(--border-strong); color: var(--text);
+    background: rgba(255,255,255,.03);
+    transition: border-color .2s, background .2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-mini:hover { border-color: var(--accent2); background: rgba(45,212,191,.07); }
+  .btn-mini[hidden] { display: none; }
+
+  /* Bloc autres projets */
+  .autres-title {
+    grid-column: 1 / -1;
+    font-family: var(--font-display); font-size: 1.05rem; font-weight: 600;
+    color: var(--muted); margin-top: 26px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .autres-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  /* Formulaire AJAX */
+  .hp-field {
+    position: absolute !important; left: -9999px !important;
+    width: 1px; height: 1px; opacity: 0; pointer-events: none;
+  }
+  .form-status {
+    padding: 13px 16px; border-radius: 10px; font-size: .92rem; display: none;
+  }
+  .form-status.ok {
+    display: block; color: #34d399;
+    background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.3);
+  }
+  .form-status.err {
+    display: block; color: #f87171;
+    background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.3);
+  }
+  form.hidden-form { display: none; }
+  .btn .dl-icon { font-size: 1rem; }
+  input:focus-visible, textarea:focus-visible { outline: none; }
+
   /* ── Animations ──────────────────────── */
   .reveal {
     opacity: 0; transform: translateY(30px);
@@ -390,10 +560,12 @@
 </head>
 <body>
 
-<nav id="nav">
+<a class="skip-link" href="#apropos">Aller au contenu</a>
+
+<nav id="nav" aria-label="Navigation principale">
   <div class="container">
     <a class="logo" href="#top">WG<span>.</span></a>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#competences">Compétences</a></li>
@@ -407,15 +579,17 @@
   <div class="grid-bg"></div>
   <div class="container hero-inner">
     <div class="badge-dispo"><span class="dot"></span>Disponible pour de nouvelles missions</div>
-    <div class="kicker">Développeur Full-Stack — Web &amp; Mobile</div>
+    <div class="kicker">Superviseur fibre optique &amp; Développeur Full-Stack</div>
     <h1>Wilfried <span class="grad">Gouré</span></h1>
     <p class="lead">
-      Je conçois et déploie des <strong>plateformes métier complètes</strong> — du backend
-      à l'application mobile — pour les télécoms, l'immobilier et le commerce en Côte d'Ivoire.
+      Superviseur fibre optique / génie civil sur le <strong>réseau national haut débit</strong>,
+      je développe les <strong>outils web et mobile</strong> que j'utilise moi-même sur le terrain —
+      et des plateformes métier pour mes clients.
     </p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#projets">Voir mes projets <span class="arrow">→</span></a>
       <a class="btn btn-ghost" href="#contact">Me contacter</a>
+      <a class="btn btn-ghost" id="cvBtn" href="/cv.pdf" download hidden><span class="dl-icon">⬇</span> Télécharger mon CV</a>
     </div>
   </div>
   <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
@@ -436,30 +610,79 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <p>
-          Développeur full-stack basé en <strong>Côte d'Ivoire</strong>, je construis des solutions
-          de bout en bout : <strong>APIs Node.js/Express</strong>, <strong>frontends React</strong>,
-          <strong>applications mobiles Android (Kotlin) et Flutter</strong>, jusqu'au déploiement
-          en production derrière <strong>nginx</strong> sur VPS.
+          J'ai un <strong>double profil</strong> peu commun : je suis <strong>superviseur fibre optique /
+          génie civil chez RAKALL ITS</strong>, sur le <strong>réseau national haut débit (RNHD)</strong>
+          dans le cadre des contrats <strong>ANSUT</strong> — et je suis aussi <strong>développeur
+          full-stack</strong>. Je construis les outils que j'utilise moi-même sur le terrain.
         </p>
         <p>
-          Mon terrain de prédilection : les <strong>outils métier à fort impact opérationnel</strong> —
-          supervision télécom, gestion d'incidents fibre optique, plateformes immobilières,
-          applications de caisse et de commerce — pensés pour des contextes réels
-          de terrain, y compris la connectivité intermittente.
+          Mesures OTDR, supervision d'équipes d'intervention, suivi de pannes et de travaux :
+          je comprends les besoins métier <strong>de l'intérieur</strong>, et j'y réponds par des
+          applications concrètes — <strong>plateformes web, apps mobiles Android et Flutter,
+          outils desktop hors-ligne</strong> — pensées pour les conditions réelles du terrain,
+          y compris la connectivité intermittente.
         </p>
         <p>
           Je couvre tout le cycle : analyse du besoin, modélisation de la base de données,
-          développement, tests, mise en production et maintenance.
+          développement, tests, mise en production derrière <strong>nginx</strong> et maintenance.
         </p>
       </div>
       <ul class="facts spot reveal">
-        <li><span class="k">Rôle</span> Développeur full-stack</li>
+        <li><span class="k">Profil</span> Superviseur fibre / dev</li>
+        <li><span class="k">Employeur</span> RAKALL ITS</li>
+        <li><span class="k">Réseau</span> RNHD — contrats ANSUT</li>
+        <li><span class="k">Formation</span> M2 Télécoms — ESPA</li>
         <li><span class="k">Base</span> Côte d'Ivoire</li>
-        <li><span class="k">Stack web</span> Node.js · React · Next.js</li>
-        <li><span class="k">Mobile</span> Flutter · Kotlin (Android)</li>
-        <li><span class="k">Infra</span> VPS · nginx · Git/GitHub</li>
         <li><span class="k">GitHub</span> <a href="https://github.com/angewilfried05-spec" target="_blank" rel="noopener" style="color:var(--accent2)">angewilfried05-spec</a></li>
       </ul>
+    </div>
+
+    <!-- Chiffres clés — REMPLACEZ les [X] par vos vrais chiffres ou supprimez la carte -->
+    <div class="stats-row">
+      <div class="stat spot reveal">
+        <div class="n">[X]</div>
+        <div class="l">techniciens supervisés</div>
+        <span class="ph">placeholder</span>
+      </div>
+      <div class="stat spot reveal">
+        <div class="n">[X]</div>
+        <div class="l">ans d'expérience terrain</div>
+        <span class="ph">placeholder</span>
+      </div>
+      <div class="stat spot reveal">
+        <div class="n">[X]</div>
+        <div class="l">km de fibre supervisée</div>
+        <span class="ph">placeholder</span>
+      </div>
+      <div class="stat spot reveal">
+        <div class="n">[X]</div>
+        <div class="l">applications livrées</div>
+        <span class="ph">placeholder</span>
+      </div>
+    </div>
+
+    <div class="parcours reveal">
+      <h3><span class="icon-box">🧭</span> Parcours</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-when">[20XX] — aujourd'hui<span class="ph-tag">dates à préciser</span></div>
+          <div class="tl-title">Superviseur fibre optique / génie civil</div>
+          <div class="tl-org">RAKALL ITS — réseau national haut débit (RNHD), contrats ANSUT</div>
+          <p>Supervision des équipes d'intervention, contrôle des mesures OTDR, suivi des travaux génie civil et de la qualité des prestations sur le réseau national.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">En cours</div>
+          <div class="tl-title">Master 2 — Ingénierie des Télécommunications</div>
+          <div class="tl-org">ESPA</div>
+          <p>Mémoire : <em>détection et localisation proactives de pannes sur le réseau national haut débit</em>.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">En parallèle</div>
+          <div class="tl-title">Développeur web &amp; mobile — freelance</div>
+          <div class="tl-org">Outils métier et projets clients</div>
+          <p>Conception et déploiement de plateformes web, d'applications mobiles et d'outils desktop — pour mon activité télécom et pour des clients (immobilier, commerce, associations).</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -524,9 +747,22 @@
     <div class="sec-kicker reveal"><span class="num">03</span><span class="line"></span>Réalisations</div>
     <h2 class="sec-title reveal">Projets</h2>
     <p class="sec-sub reveal">Une sélection de plateformes conçues et déployées en conditions réelles.</p>
+        <!-- Filtres par catégorie -->
+    <div class="filters reveal" role="group" aria-label="Filtrer les projets par catégorie">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="telecoms">Télécoms</button>
+      <button class="filter-btn" data-filter="immobilier">Immobilier</button>
+      <button class="filter-btn" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="data">Data</button>
+    </div>
+
     <div class="projects-grid">
 
-      <article class="project spot reveal">
+      <article class="project spot reveal" data-cat="telecoms web mobile">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — Gestion d'incidents NOC"><span>📷 Capture à ajouter<small>assets/img/noc.png — 1600×900 recommandé</small></span></div>
+        <!-- Remplacez le bloc .shot ci-dessus par :
+             <div class="shot"><img src="assets/img/noc.png" alt="Tableau de bord de la plateforme NOC" loading="lazy"></div> -->
         <div class="tag-line">Télécoms · Full-stack · Mobile</div>
         <h3>Gestion d'incidents NOC</h3>
         <p>
@@ -539,13 +775,43 @@
           <li>Maintenances, matériels, prestataires, notifications WhatsApp</li>
           <li>Référentiels métier : diagnostics, actions curatives, clôtures</li>
         </ul>
+        <p class="result"><strong>Résultat</strong>[à compléter — ex. nombre de tickets traités, temps de diagnostic gagné] <span class="ph-tag">placeholder</span></p>
         <div class="chips">
           <span class="chip">Node.js</span><span class="chip">React</span>
           <span class="chip">Kotlin</span><span class="chip">Flutter</span><span class="chip">PostgreSQL</span>
         </div>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="" hidden>⌥ Code</a>
+        </div>
       </article>
 
-      <article class="project spot reveal">
+      <article class="project spot reveal" data-cat="telecoms">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — OTDR Analyzer"><span>📷 Capture à ajouter<small>assets/img/otdr.png</small></span></div>
+        <div class="tag-line">Télécoms · Outil desktop</div>
+        <h3>OTDR Analyzer</h3>
+        <p>
+          Application Windows 100 % hors-ligne d'analyse de mesures OTDR multi-marques
+          (réflectomètres VIAVI et autres) pour les techniciens fibre optique.
+        </p>
+        <ul class="feats">
+          <li>Lecture des mesures de toute marque de réflectomètre (.msor.json…)</li>
+          <li>Classification des brins et état des fibres</li>
+          <li>Rapports Excel et Word générés automatiquement</li>
+        </ul>
+        <p class="result"><strong>Résultat</strong>[à compléter — ex. temps d'analyse divisé par X, rapports générés] <span class="ph-tag">placeholder</span></p>
+        <div class="chips">
+          <span class="chip">Windows</span><span class="chip">OTDR</span>
+          <span class="chip">Excel/Word</span><span class="chip">Hors-ligne</span>
+        </div>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="https://github.com/angewilfried05-spec/otdr-analyzer" hidden>⌥ Code</a>
+        </div>
+      </article>
+
+      <article class="project spot reveal" data-cat="web immobilier">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — IvoireStay"><span>📷 Capture à ajouter<small>assets/img/ivoirestay.png</small></span></div>
         <div class="tag-line">Immobilier · Plateforme web</div>
         <h3>IvoireStay</h3>
         <p>
@@ -557,13 +823,19 @@
           <li>Frontend React : annonces, espace propriétaire, back-office admin</li>
           <li>Module paiements avec migrations SQL versionnées</li>
         </ul>
+        <p class="result"><strong>Résultat</strong>[à compléter] <span class="ph-tag">placeholder</span></p>
         <div class="chips">
           <span class="chip">Node.js</span><span class="chip">React</span>
           <span class="chip">SQL</span><span class="chip">Paiements</span>
         </div>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="" hidden>⌥ Code</a>
+        </div>
       </article>
 
-      <article class="project spot reveal">
+      <article class="project spot reveal" data-cat="web immobilier">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — Maeva Immobilier"><span>📷 Capture à ajouter<small>assets/img/maeva.png</small></span></div>
         <div class="tag-line">Immobilier · Production</div>
         <h3>Maeva Immobilier</h3>
         <p>
@@ -575,13 +847,19 @@
           <li>Maintenance et migrations serveur en production</li>
           <li>Stack web complète orientée annonces immobilières</li>
         </ul>
+        <p class="result"><strong>Résultat</strong>[à compléter — ex. disponibilité, nombre d'annonces] <span class="ph-tag">placeholder</span></p>
         <div class="chips">
           <span class="chip">nginx</span><span class="chip">VPS</span>
           <span class="chip">React</span><span class="chip">Node.js</span>
         </div>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="" hidden>⌥ Code</a>
+        </div>
       </article>
 
-      <article class="project spot reveal">
+      <article class="project spot reveal" data-cat="mobile">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — Suite Mobi"><span>📷 Capture à ajouter<small>assets/img/mobi.png</small></span></div>
         <div class="tag-line">Android natif · Suite métier</div>
         <h3>Suite Mobi — Caisse, Pressing, Commerce</h3>
         <p>
@@ -594,31 +872,68 @@
           <li>MobiPrint : impression Bluetooth, Wi-Fi et USB</li>
           <li>Pensées pour le terrain : fonctionnement hors-ligne</li>
         </ul>
+        <p class="result"><strong>Résultat</strong>[à compléter — ex. nombre d'utilisateurs, commerces équipés] <span class="ph-tag">placeholder</span></p>
         <div class="chips">
           <span class="chip">Kotlin</span><span class="chip">Android</span>
           <span class="chip">Bluetooth/USB</span><span class="chip">Gradle</span>
         </div>
-      </article>
-
-      <article class="project spot reveal">
-        <div class="tag-line">Télécoms · Outil desktop</div>
-        <h3>OTDR Analyzer</h3>
-        <p>
-          Application Windows 100 % hors-ligne d'analyse de mesures OTDR multi-marques
-          (réflectomètres VIAVI et autres) pour les techniciens fibre optique.
-        </p>
-        <ul class="feats">
-          <li>Lecture des mesures de toute marque de réflectomètre (.msor.json…)</li>
-          <li>Classification des brins et état des fibres</li>
-          <li>Rapports Excel et Word générés automatiquement</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Windows</span><span class="chip">OTDR</span>
-          <span class="chip">Excel/Word</span><span class="chip">Hors-ligne</span>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="" hidden>⌥ Code</a>
         </div>
       </article>
 
-      <article class="project spot reveal">
+      <article class="project spot reveal" data-cat="web">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — KOKANSEY SARLU"><span>📷 Capture à ajouter<small>assets/img/kokansey.png</small></span></div>
+        <div class="tag-line">Gestion d'entreprise</div>
+        <h3>KOKANSEY SARLU</h3>
+        <p>
+          Application de gestion sur mesure pour la société KOKANSEY SARLU :
+          suivi de la spéculation et de la production, enregistrement des pertes.
+        </p>
+        <ul class="feats">
+          <li>Frontend React + Vite, backend Node.js + Express</li>
+          <li>Référentiels métier adaptés à l'activité réelle</li>
+        </ul>
+        <p class="result"><strong>Résultat</strong>[à compléter] <span class="ph-tag">placeholder</span></p>
+        <div class="chips">
+          <span class="chip">React</span><span class="chip">Vite</span>
+          <span class="chip">Express</span><span class="chip">Métier</span>
+        </div>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="https://github.com/angewilfried05-spec/kokansey-sarlu" hidden>⌥ Code</a>
+        </div>
+      </article>
+
+      <article class="project spot reveal" data-cat="web">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — GestioAsso"><span>📷 Capture à ajouter<small>assets/img/gestioasso.png</small></span></div>
+        <div class="tag-line">PHP · Multi-tenant</div>
+        <h3>GestioAsso</h3>
+        <p>
+          Application de gestion d'associations multi-associations : chaque organisation
+          gère ses données en autonomie sur une même plateforme installable.
+        </p>
+        <ul class="feats">
+          <li>Adhérents, cartes de membre, cotisations, événements et contributions</li>
+          <li>Bureau, comptes-rendus, utilisateurs et rôles</li>
+          <li>Multi-SGBD : PostgreSQL, MySQL ou SQLite embarqué</li>
+        </ul>
+        <p class="result"><strong>Résultat</strong>[à compléter — ex. associations déployées] <span class="ph-tag">placeholder</span></p>
+        <div class="chips">
+          <span class="chip">PHP</span><span class="chip">PostgreSQL</span>
+          <span class="chip">MySQL</span><span class="chip">SQLite</span>
+        </div>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="" hidden>⌥ Code</a>
+        </div>
+      </article>
+
+      <div class="autres-title">Autres projets</div>
+
+      <article class="project spot reveal" data-cat="data web">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — Prédiction Sport"><span>📷 Capture à ajouter<small>assets/img/prediction.png</small></span></div>
         <div class="tag-line">Data · IA · Sport</div>
         <h3>Prédiction Sport</h3>
         <p>
@@ -634,9 +949,14 @@
           <span class="chip">Next.js</span><span class="chip">TypeScript</span>
           <span class="chip">vitest</span><span class="chip">IA</span>
         </div>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="https://github.com/angewilfried05-spec/prediction-sport" hidden>⌥ Code</a>
+        </div>
       </article>
 
-      <article class="project spot reveal">
+      <article class="project spot reveal" data-cat="mobile">
+        <div class="shot" role="img" aria-label="Capture d'écran à venir — Applications éducatives"><span>📷 Capture à ajouter<small>assets/img/enfants.png</small></span></div>
         <div class="tag-line">Éducation · Flutter</div>
         <h3>Mon Petit Alphabet &amp; Atelier de Coloriage</h3>
         <p>
@@ -652,44 +972,14 @@
           <span class="chip">Flutter</span><span class="chip">Dart</span>
           <span class="chip">Éducation</span><span class="chip">Mobile</span>
         </div>
-      </article>
-
-      <article class="project spot reveal">
-        <div class="tag-line">Gestion d'entreprise</div>
-        <h3>KOKANSEY SARLU</h3>
-        <p>
-          Application de gestion sur mesure pour la société KOKANSEY SARLU :
-          suivi de la spéculation et de la production, enregistrement des pertes.
-        </p>
-        <ul class="feats">
-          <li>Frontend React + Vite, backend Node.js + Express</li>
-          <li>Référentiels métier adaptés à l'activité réelle</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">React</span><span class="chip">Vite</span>
-          <span class="chip">Express</span><span class="chip">Métier</span>
-        </div>
-      </article>
-
-      <article class="project spot reveal">
-        <div class="tag-line">PHP · Multi-tenant</div>
-        <h3>GestioAsso</h3>
-        <p>
-          Application de gestion d'associations multi-associations : chaque organisation
-          gère ses données en autonomie sur une même plateforme installable.
-        </p>
-        <ul class="feats">
-          <li>Adhérents, cartes de membre, cotisations, événements et contributions</li>
-          <li>Bureau, comptes-rendus, utilisateurs et rôles</li>
-          <li>Multi-SGBD : PostgreSQL, MySQL ou SQLite embarqué</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">PHP</span><span class="chip">PostgreSQL</span>
-          <span class="chip">MySQL</span><span class="chip">SQLite</span>
+        <div class="proj-actions">
+          <a class="btn-mini" href="" hidden>↗ Démo</a>
+          <a class="btn-mini" href="" hidden>⌥ Code</a>
         </div>
       </article>
 
     </div>
+
   </div>
 </section>
 
@@ -701,43 +991,53 @@
     <div class="contact-grid">
       <div class="contact-info reveal">
         <p>
-          Je suis disponible pour des missions freelance, des projets de développement
-          web/mobile ou du conseil technique — en Côte d'Ivoire comme à distance.
+          <strong>Missions proposées :</strong> développement web/mobile sur mesure,
+          outils métier pour les télécoms et la fibre optique (analyse OTDR, suivi terrain),
+          digitalisation de PME, maintenance et mise en production.
+        </p>
+        <p>
+          Réponse habituelle <strong>[sous 24–48 h — délai à confirmer]</strong>,
+          en Côte d'Ivoire comme à distance.
         </p>
         <div class="contact-links">
-          <a class="spot" href="https://github.com/angewilfried05-spec" target="_blank" rel="noopener">
-            <span class="icon-box">🐙</span> github.com/angewilfried05-spec
+          <a class="spot" href="https://wa.me/2250758652594" target="_blank" rel="noopener">
+            <span class="icon-box">💬</span> +225 07 58 65 25 94 — WhatsApp
           </a>
+          <a class="spot" href="tel:+2250504193343">
+            <span class="icon-box">📞</span> +225 05 04 19 33 43 — Appels
+          </a>
+          <!-- Ajustez ci-dessus selon votre usage réel : wa.me/<numéro> pour WhatsApp, tel: pour les appels -->
           <a class="spot" href="mailto:goure_wilfried@live.fr">
             <span class="icon-box">✉️</span> goure_wilfried@live.fr
           </a>
-          <a class="spot" href="tel:+2250758652594">
-            <span class="icon-box">📞</span> +225 07 58 65 25 94
-          </a>
-          <a class="spot" href="tel:+2250504193343">
-            <span class="icon-box">📞</span> +225 05 04 19 33 43
+          <a class="spot" href="https://github.com/angewilfried05-spec" target="_blank" rel="noopener">
+            <span class="icon-box">🐙</span> github.com/angewilfried05-spec
           </a>
           <a class="spot" href="https://www.linkedin.com/in/ange-wilfried-gouree-00642a117" target="_blank" rel="noopener">
             <span class="icon-box">💼</span> linkedin.com/in/ange-wilfried-gouree
           </a>
         </div>
       </div>
-      <!-- Remplacez l'action par votre endpoint Formspree (https://formspree.io) -->
-      <form class="spot reveal" action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST">
+      <form class="spot reveal" id="contactForm" method="POST" novalidate>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         <div>
           <label for="name">Nom</label>
-          <input type="text" id="name" name="name" required placeholder="Votre nom">
+          <input type="text" id="name" name="name" required placeholder="Votre nom" autocomplete="name">
         </div>
         <div>
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="vous@exemple.com">
+          <input type="email" id="email" name="email" required placeholder="vous@exemple.com" autocomplete="email">
         </div>
         <div>
           <label for="message">Message</label>
           <textarea id="message" name="message" required placeholder="Décrivez votre projet ou besoin…"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Envoyer le message</button>
-        <p class="form-note">Le formulaire nécessite un compte Formspree gratuit — remplacez <code>VOTRE_ID_FORMSPREE</code> dans le code.</p>
+        <!-- Honeypot anti-spam : invisible pour les humains, ne pas remplir -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="gotcha">Ne pas remplir ce champ</label>
+          <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Envoyer le message</button>
       </form>
     </div>
   </div>
@@ -750,6 +1050,16 @@
 </footer>
 
 <script>
+  /* ══════════════════════════════════════════════════════════
+     CONFIGURATION — renseignez votre ID Formspree ici.
+     1. Créez un compte gratuit sur https://formspree.io
+     2. Créez un formulaire, copiez l'ID (ex. "xqkrgvyz")
+     3. Collez-le ci-dessous : const FORMSPREE_ID = "xqkrgvyz";
+     Tant que l'ID est vide, le formulaire est masqué et seuls
+     email / téléphone / WhatsApp sont affichés.
+     ══════════════════════════════════════════════════════════ */
+  const FORMSPREE_ID = "";
+
   // Année courante
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -757,11 +1067,18 @@
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
 
-  // Menu mobile
+  // Menu mobile (accessible)
   const burger = document.getElementById('burger');
   const navLinks = document.getElementById('navLinks');
-  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
 
   // Révélation au scroll avec décalage (stagger)
   const observer = new IntersectionObserver(entries => {
@@ -787,6 +1104,85 @@
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
+
+  // ── Filtres projets ─────────────────────────────────────
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project[data-cat]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      projectCards.forEach(card => {
+        const cats = (card.dataset.cat || '').split(/\s+/);
+        card.style.display = (f === 'all' || cats.includes(f)) ? '' : 'none';
+      });
+    });
+  });
+
+  // ── Bouton CV : affiché seulement si /cv.pdf existe ─────
+  const cvBtn = document.getElementById('cvBtn');
+  if (cvBtn) {
+    fetch('/cv.pdf', { method: 'HEAD' })
+      .then(r => { if (r.ok) cvBtn.hidden = false; })
+      .catch(() => { /* fichier absent : le bouton reste masqué */ });
+  }
+
+  // ── Formulaire de contact (Formspree AJAX) ──────────────
+  const form = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  if (form && formStatus) {
+    if (!FORMSPREE_ID) {
+      // Pas d'ID configuré : on masque le formulaire
+      form.classList.add('hidden-form');
+    } else {
+      form.action = 'https://formspree.io/f/' + FORMSPREE_ID;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        formStatus.className = 'form-status';
+
+        // Honeypot : un humain ne remplit jamais ce champ
+        if (form._gotcha && form._gotcha.value) return;
+
+        // Validation simple
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!name || !emailOk || message.length < 10) {
+          formStatus.classList.add('err');
+          formStatus.textContent = !emailOk && email
+            ? 'Vérifiez votre adresse email.'
+            : 'Remplissez tous les champs (message de 10 caractères minimum).';
+          return;
+        }
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Envoi en cours…';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            formStatus.classList.add('ok');
+            formStatus.textContent = 'Message envoyé — merci ! Je vous réponds au plus vite.';
+            form.reset();
+          } else {
+            throw new Error('HTTP ' + res.status);
+          }
+        } catch (err) {
+          formStatus.classList.add('err');
+          formStatus.textContent = 'Échec de l\'envoi. Réessayez ou écrivez directement à goure_wilfried@live.fr.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Envoyer le message';
+        }
+      });
+    }
+  }
 </script>
 </body>
 </html>
