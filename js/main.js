@@ -445,45 +445,98 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
   resize();
 })();
 
-/* ═══ Filtres projets avec transition animée ═══════════════════ */
+/* ═══ Filtres + pagination des projets ════════════════════════
+   PAGE_SIZE cartes par page. Le filtre s'applique d'abord, la
+   pagination ensuite sur l'ensemble filtré. Changer de filtre
+   ramène à la page 1. Le séparateur « Autres projets » ne
+   s'affiche que si un de ses projets est visible.             */
+const PROJECTS_PAGE_SIZE = 6;
+
 const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project[data-cat]');
+const projectCards = [...document.querySelectorAll('.project[data-cat]')];
+const autresTitle = document.querySelector('.autres-title');
+const pagination = document.getElementById('pagination');
+// les projets situés après le séparateur « Autres projets »
+const autresCards = autresTitle
+  ? projectCards.filter(c => autresTitle.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)
+  : [];
+
+let currentFilter = 'all';
+let currentPage = 1;
+
+function matchingCards() {
+  return projectCards.filter(c =>
+    currentFilter === 'all' || (c.dataset.cat || '').split(/\s+/).includes(currentFilter));
+}
+
+function renderProjects(animate) {
+  const matching = matchingCards();
+  const pages = Math.max(1, Math.ceil(matching.length / PROJECTS_PAGE_SIZE));
+  currentPage = Math.min(Math.max(1, currentPage), pages);
+  const slice = matching.slice((currentPage - 1) * PROJECTS_PAGE_SIZE, currentPage * PROJECTS_PAGE_SIZE);
+
+  projectCards.forEach(card => {
+    const show = slice.includes(card);
+    card.style.display = show ? '' : 'none';
+    if (show) {
+      card.classList.add('visible'); // ne pas rester caché par reveal
+      if (animate && !reducedMotion) {
+        card.classList.remove('filtering-in');
+        void card.offsetWidth; // relance l'animation
+        card.classList.add('filtering-in');
+        setTimeout(() => card.classList.remove('filtering-in'), 450);
+      }
+    }
+  });
+
+  // séparateur visible seulement si un projet « autre » est affiché
+  if (autresTitle) {
+    autresTitle.style.display = slice.some(c => autresCards.includes(c)) ? '' : 'none';
+  }
+
+  // contrôles de pagination
+  if (!pagination) return;
+  if (pages <= 1) {
+    pagination.hidden = true;
+    pagination.innerHTML = '';
+    return;
+  }
+  pagination.hidden = false;
+  pagination.innerHTML = '';
+  const mk = (label, page, opts) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'page-btn' + (opts && opts.active ? ' active' : '');
+    b.innerHTML = label;
+    if (opts && opts.disabled) b.disabled = true;
+    if (opts && opts.active) b.setAttribute('aria-current', 'page');
+    if (opts && opts.ariaLabel) b.setAttribute('aria-label', opts.ariaLabel);
+    b.addEventListener('click', () => {
+      currentPage = page;
+      renderProjects(true);
+      document.querySelector('#projets').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+    pagination.appendChild(b);
+  };
+  mk('←', currentPage - 1, { disabled: currentPage === 1, ariaLabel: 'Page précédente' });
+  for (let p = 1; p <= pages; p++) {
+    mk(String(p), p, { active: p === currentPage, ariaLabel: 'Page ' + p });
+  }
+  mk('→', currentPage + 1, { disabled: currentPage === pages, ariaLabel: 'Page suivante' });
+}
+
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const f = btn.dataset.filter;
-    const anim = !reducedMotion;
-    projectCards.forEach(card => {
-      const cats = (card.dataset.cat || '').split(/\s+/);
-      const show = f === 'all' || cats.includes(f);
-      const visible = card.style.display !== 'none';
-      if (show && !visible) {
-        card.style.display = '';
-        if (anim) {
-          card.classList.remove('filtering-out');
-          card.classList.add('filtering-in');
-          card.classList.add('visible'); // ne pas rester caché par reveal
-          setTimeout(() => card.classList.remove('filtering-in'), 450);
-        } else {
-          card.classList.add('visible');
-        }
-      } else if (!show && visible) {
-        if (anim) {
-          card.classList.add('filtering-out');
-          setTimeout(() => {
-            card.style.display = 'none';
-            card.classList.remove('filtering-out');
-          }, 280);
-        } else {
-          card.style.display = 'none';
-        }
-      } else if (show) {
-        card.classList.add('visible');
-      }
-    });
+    currentFilter = btn.dataset.filter;
+    currentPage = 1;
+    renderProjects(true);
   });
 });
+
+// état initial : page 1, tous projets
+renderProjects(false);
 
 /* ═══ Modale détail projet ═════════════════════════════════════ */
 if (EFFECTS.modal) {

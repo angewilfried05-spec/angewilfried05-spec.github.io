@@ -873,3 +873,24 @@ html.js .reveal.visible { opacity: 1; transform: none; filter: blur(0); }
 }
 .live-v { color: var(--text); font-weight: 600; }
 .last-update { display: block; margin-top: 8px; font-size: .78rem; opacity: .7; }
+
+/* ── Pagination des projets ──────────────────────────────────── */
+.pagination {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin-top: 36px;
+}
+.page-btn {
+  font-family: var(--font-display); font-size: .88rem; font-weight: 500;
+  min-width: 40px; height: 40px; padding: 0 12px; border-radius: 10px;
+  cursor: pointer; color: var(--muted);
+  background: rgba(148, 197, 255, .04); border: 1px solid var(--border);
+  transition: color .2s, border-color .2s, background .2s, transform .2s var(--ease-spring);
+}
+[data-theme="light"] .page-btn { background: rgba(255, 255, 255, .6); }
+.page-btn:hover:not(:disabled) { color: var(--text); border-color: var(--accent); transform: translateY(-1px); }
+.page-btn.active {
+  color: var(--on-accent); background: var(--accent); border-color: var(--accent);
+  font-weight: 700; box-shadow: 0 6px 18px rgba(var(--accent-rgb), .3);
+}
+.page-btn:disabled { opacity: .35; cursor: default; }
+.page-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
