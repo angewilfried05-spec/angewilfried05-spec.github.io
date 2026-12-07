@@ -90,7 +90,7 @@
   <div class="grid-bg"></div>
   <canvas id="fiberCanvas" aria-hidden="true"></canvas>
   <div class="container hero-inner">
-    <div class="badge-dispo"><span class="dot"></span>Disponible pour de nouvelles missions</div>
+    <div class="badge-dispo"><span class="dot"></span>Disponible pour de nouvelles missions <span class="sep">·</span> <span id="clock" title="Heure locale">Abidjan --:--</span><span id="returning" class="returning" hidden> — bon retour 👋</span></div>
     <div class="kicker">Superviseur fibre optique &amp; Développeur Full-Stack</div>
     <h1>Wilfried <span class="grad">Gouré</span></h1>
     <p class="rotator-line"><span class="tick">▸</span><span class="rotator" aria-hidden="true"><span class="rot-item current">Développeur full-stack</span><span class="rot-item">Superviseur fibre optique</span><span class="rot-item">Concepteur d’outils métier</span></span><span class="sr-only">Développeur full-stack, superviseur fibre optique, concepteur d’outils métier</span></p>
@@ -149,7 +149,9 @@
         <li><span class="k">Formation</span> Master Pro Rés. Télécom — ITA 2025</li>
         <li><span class="k">Certif.</span> Cisco CCNA 1</li>
         <li><span class="k">Langues</span> Français · Anglais (lu/écrit)</li>
-        <li><span class="k">Base</span> Côte d'Ivoire</li>
+        <li><span class="k">Base</span> Abidjan, Côte d'Ivoire <span class="live" id="liveTz" hidden></span></li>
+        <li id="liveRepos" hidden><span class="k">Dépôts publics</span> <span class="live-v"></span> <span class="live">en direct</span></li>
+        <li id="liveFollowers" hidden><span class="k">Abonnés GitHub</span> <span class="live-v"></span> <span class="live">en direct</span></li>
         <li><span class="k">GitHub</span> <a href="https://github.com/angewilfried05-spec" target="_blank" rel="noopener" style="color:var(--accent2)">angewilfried05-spec</a></li>
       </ul>
     </div>
@@ -585,7 +587,7 @@
 
 <footer>
   <div class="container">
-    © <span id="year"></span> Wilfried Gouré — Conçu et développé par mes soins.
+    © <span id="year"></span> Wilfried Gouré — Conçu et développé par mes soins.<span id="lastUpdate" class="last-update" hidden></span>
   </div>
 </footer>
 

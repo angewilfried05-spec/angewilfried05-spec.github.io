@@ -605,3 +605,62 @@ if (form && formStatus) {
     });
   }
 }
+
+/* ═══ Couche « live » : données réelles en direct ════════════════
+   Tout est en dégradation gracieuse : si une source ne répond pas,
+   l'élément reste simplement masqué — rien ne casse.             */
+(function liveLayer() {
+  /* — Horloge d'Abidjan (GMT+0, pas de changement d'heure) — */
+  const clock = document.getElementById('clock');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('fr-FR', {
+      hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Abidjan'
+    });
+    const tick = () => { clock.textContent = 'Abidjan ' + fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  /* — Salutation pour les visiteurs qui reviennent — */
+  try {
+    if (localStorage.getItem('wg-visited')) {
+      const r = document.getElementById('returning');
+      if (r) r.hidden = false;
+    } else {
+      localStorage.setItem('wg-visited', new Date().toISOString());
+    }
+  } catch (e) { /* navigation privée : pas de persistance, tant pis */ }
+
+  /* — Statistiques GitHub publiques en direct — */
+  const GH_USER = 'angewilfried05-spec';
+  fetch('https://api.github.com/users/' + GH_USER)
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(u => {
+      const repos = document.getElementById('liveRepos');
+      const followers = document.getElementById('liveFollowers');
+      if (repos && typeof u.public_repos === 'number') {
+        repos.querySelector('.live-v').textContent = u.public_repos;
+        repos.hidden = false;
+      }
+      if (followers && typeof u.followers === 'number') {
+        followers.querySelector('.live-v').textContent = u.followers;
+        followers.hidden = false;
+      }
+    })
+    .catch(() => { /* API inaccessible ou limite atteinte : lignes masquées */ });
+
+  /* — Dernière mise à jour réelle du site (dernier commit public) — */
+  const lu = document.getElementById('lastUpdate');
+  if (lu) {
+    fetch('https://api.github.com/repos/' + GH_USER + '/' + GH_USER + '.github.io/commits?per_page=1')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(commits => {
+        if (!commits.length) return;
+        const d = new Date(commits[0].commit.committer.date);
+        const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        lu.textContent = 'Site mis à jour le ' + fmt.format(d) + ' — contenu en direct de GitHub';
+        lu.hidden = false;
+      })
+      .catch(() => {});
+  }
+})();

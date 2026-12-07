@@ -854,3 +854,22 @@ html.js .reveal.visible { opacity: 1; transform: none; filter: blur(0); }
   #cursorGlow, #cursorDot { display: none !important; }
   #loader { display: none; }
 }
+
+/* ── Éléments « live » ───────────────────────────────────────── */
+.badge-dispo .sep { opacity: .5; margin: 0 2px; }
+#clock { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+.badge-dispo .returning { color: var(--accent); font-weight: 500; }
+.live {
+  font-size: .62rem; color: var(--accent); letter-spacing: .08em;
+  text-transform: uppercase; font-weight: 600;
+  border: 1px solid rgba(var(--accent-rgb), .35); border-radius: 4px;
+  padding: 0 5px; margin-left: 6px; vertical-align: middle;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.live::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-out infinite;
+}
+.live-v { color: var(--text); font-weight: 600; }
+.last-update { display: block; margin-top: 8px; font-size: .78rem; opacity: .7; }
