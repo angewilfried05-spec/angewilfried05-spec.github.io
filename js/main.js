@@ -68,7 +68,14 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
 /* ═══ Écran de chargement ══════════════════════════════════════ */
 const loader = document.getElementById('loader');
 if (loader) {
-  if (!EFFECTS.loader || reducedMotion) {
+  // affiché seulement à la première page de la session : les transitions
+  // inter-pages (View Transitions) prennent le relais ensuite
+  let alreadySeen = false;
+  try {
+    alreadySeen = !!sessionStorage.getItem('wg-loader-seen');
+    sessionStorage.setItem('wg-loader-seen', '1');
+  } catch (e) {}
+  if (!EFFECTS.loader || reducedMotion || alreadySeen) {
     loader.remove();
   } else {
     const hide = () => {
