@@ -30,9 +30,9 @@ const EFFECTS = {
 
 /* Réglages fins du canvas hero */
 const CANVAS_CONFIG = {
-  density: 16000,    // 1 nœud par X px² (plus grand = moins dense)
-  densityMobile: 26000,
-  maxNodes: 90,
+  density: 24000,    // 1 nœud par X px² (plus grand = moins dense)
+  densityMobile: 38000,
+  maxNodes: 60,
   linkDist: 150,     // distance max de liaison entre nœuds (px)
   mouseDist: 170,    // rayon d'influence de la souris (px)
   pulseEvery: 900,   // un « photon » lancé toutes les X ms en moyenne
@@ -236,10 +236,15 @@ if (rotator) {
 
 /* ═══ Spotlight sur les cartes ═════════════════════════════════ */
 document.querySelectorAll('.spot').forEach(card => {
+  let pending = null;
   card.addEventListener('pointermove', e => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    if (pending) return;
+    pending = requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      pending = null;
+    });
   });
 });
 
@@ -291,11 +296,16 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
   document.documentElement.addEventListener('pointerleave', () => {
     active = false; glow.classList.remove('on'); dot.classList.remove('on');
   });
+  let lx = -1, ly = -1;
   (function follow() {
     gx += (cx - gx) * 0.12;
     gy += (cy - gy) * 0.12;
-    glow.style.transform = 'translate(' + (gx - 170) + 'px,' + (gy - 170) + 'px)';
-    dot.style.transform = 'translate(' + (cx - 2.5) + 'px,' + (cy - 2.5) + 'px)';
+    // pas de travail de compositing quand le curseur est immobile
+    if (Math.abs(gx - lx) > 0.05 || Math.abs(gy - ly) > 0.05) {
+      glow.style.transform = 'translate3d(' + (gx - 170) + 'px,' + (gy - 170) + 'px,0)';
+      dot.style.transform = 'translate3d(' + (cx - 2.5) + 'px,' + (cy - 2.5) + 'px,0)';
+      lx = gx; ly = gy;
+    }
     requestAnimationFrame(follow);
   })();
 }
@@ -326,7 +336,7 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
   readColors();
 
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = hero.offsetWidth; H = hero.offsetHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -352,8 +362,12 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
   hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
 
   let lastPulse = 0;
+  let frameNo = 0;
   function frame(now) {
     if (!running) return;
+    raf = requestAnimationFrame(frame);
+    // une frame sur deux seulement : ~30 fps suffisent pour la derive lente
+    if (++frameNo % 2 === 0) return;
     ctx.clearRect(0, 0, W, H);
 
     // dérive + attraction douce vers la souris
@@ -369,14 +383,16 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
       }
     }
 
-    // liaisons
+    // liaisons — comparaison au carre, sqrt seulement si proche
     const ld = CANVAS_CONFIG.linkDist;
+    const ld2 = ld * ld;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
         const dx = a.x - b.x, dy = a.y - b.y;
-        const d = Math.hypot(dx, dy);
-        if (d > ld) continue;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > ld2) continue;
+        const d = Math.sqrt(d2);
         let alpha = (1 - d / ld) * 0.14;
         // la ligne s'illumine près de la souris
         const mx = (a.x + b.x) / 2 - mouse.x, my = (a.y + b.y) / 2 - mouse.y;
@@ -421,7 +437,6 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
       ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
     }
 
-    raf = requestAnimationFrame(frame);
   }
 
   function start() { if (!running) { running = true; raf = requestAnimationFrame(frame); } }
@@ -686,10 +701,22 @@ if (form && formStatus) {
     }
   } catch (e) { /* navigation privée : pas de persistance, tant pis */ }
 
-  /* — Statistiques GitHub publiques en direct — */
+  /* — Statistiques GitHub publiques en direct (cache session 5 min) — */
   const GH_USER = 'angewilfried05-spec';
-  fetch('https://api.github.com/users/' + GH_USER)
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  function cachedFetch(url, key, ttl) {
+    try {
+      const hit = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (hit && Date.now() - hit.t < ttl) return Promise.resolve(hit.d);
+    } catch (e) {}
+    return fetch(url).then(r => {
+      if (!r.ok) throw r.status;
+      return r.json().then(d => {
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+        return d;
+      });
+    });
+  }
+  cachedFetch('https://api.github.com/users/' + GH_USER, 'wg-gh-user', 5 * 60 * 1000)
     .then(u => {
       const repos = document.getElementById('liveRepos');
       const followers = document.getElementById('liveFollowers');
@@ -707,8 +734,7 @@ if (form && formStatus) {
   /* — Dernière mise à jour réelle du site (dernier commit public) — */
   const lu = document.getElementById('lastUpdate');
   if (lu) {
-    fetch('https://api.github.com/repos/' + GH_USER + '/' + GH_USER + '.github.io/commits?per_page=1')
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    cachedFetch('https://api.github.com/repos/' + GH_USER + '/' + GH_USER + '.github.io/commits?per_page=1', 'wg-gh-commit', 30 * 60 * 1000)
       .then(commits => {
         if (!commits.length) return;
         const d = new Date(commits[0].commit.committer.date);
@@ -719,3 +745,4 @@ if (form && formStatus) {
       .catch(() => {});
   }
 })();
+

@@ -151,7 +151,7 @@ button { font-family: inherit; }
 /* ── Texture globale (grain) ─────────────────────────────────── */
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none;
-  opacity: .035; mix-blend-mode: overlay;
+  opacity: .05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 [data-theme="light"] body::after, [data-theme="light"]::after { opacity: .05; }
@@ -279,7 +279,6 @@ body::after {
   padding: 7px 16px; border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--card);
-  backdrop-filter: blur(6px);
   font-size: .84rem; color: var(--muted); font-weight: 500;
   margin-bottom: 28px;
 }
@@ -375,7 +374,6 @@ html.js .hero h1 .w {
 .btn-ghost {
   border-color: var(--border-strong); color: var(--text);
   background: var(--card);
-  backdrop-filter: blur(6px);
 }
 .btn-ghost:hover { border-color: var(--accent); background: rgba(var(--accent-rgb), .07); box-shadow: 0 8px 26px rgba(var(--accent-rgb), .12); }
 .scroll-hint {
@@ -464,8 +462,6 @@ section { padding: 110px 0; position: relative; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   transition: border-color .25s, transform .25s, box-shadow .25s;
 }
 .spot::before {
@@ -813,14 +809,13 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 /* l'état caché initial ne s'applique QUE si JS est actif (html.js) :
    sans JavaScript, tout le contenu est visible normalement */
 html.js .reveal {
-  opacity: 0; transform: translateY(30px); filter: blur(5px);
+  opacity: 0; transform: translateY(24px);
   transition:
     opacity var(--dur-reveal) var(--ease-out),
-    transform var(--dur-reveal) var(--ease-out),
-    filter var(--dur-reveal) var(--ease-out);
+    transform var(--dur-reveal) var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
-html.js .reveal.visible { opacity: 1; transform: none; filter: blur(0); }
+html.js .reveal.visible { opacity: 1; transform: none; }
 
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 860px) {
@@ -914,10 +909,10 @@ body.subpage > section:first-of-type { padding-top: calc(var(--nav-h) + 64px); }
     animation: vtIn .38s .05s var(--ease-out) both;
   }
   @keyframes vtOut {
-    to { opacity: 0; transform: translateY(-14px) scale(.995); filter: blur(2px); }
+    to { opacity: 0; transform: translateY(-14px) scale(.995); }
   }
   @keyframes vtIn {
-    from { opacity: 0; transform: translateY(16px) scale(.995); filter: blur(2px); }
+    from { opacity: 0; transform: translateY(16px) scale(.995); }
   }
 }
 /* évite un double effet sur la barre de progression et le grain */
