@@ -23,6 +23,7 @@ const EFFECTS = {
   magnetic: true,    // boutons du hero attirés par le curseur
   tilt: true,        // inclinaison 3D des cartes projet (desktop)
   cursor: true,      // halo lumineux qui suit le curseur (desktop)
+  webgl3d: true,     // scene 3D WebGL dans le hero (repli 2D si indisponible)
   parallax: true,    // léger décalage du fond du hero au scroll
   counters: true,    // compteurs animés sur les chiffres clés
   modal: true        // détail projet en modale (bouton « Détails »)
@@ -310,7 +311,237 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
   })();
 }
 
-/* ═══ Canvas hero : réseau de fibres ═══════════════════════════
+/* ═══ Scene 3D WebGL du hero ═══════════════════════════════════
+   Nuage de reseau en 3D : rotation lente, parallaxe a la souris,
+   noeuds cyan/ambre scintillants relies par des liaisons.
+   Zero librairie — WebGL brut, accelere GPU. Les distances sont
+   calculees une seule fois (topologie fixe) : quasi zero cout CPU.
+   Retourne false si WebGL est indisponible -> repli canvas 2D.   */
+function initFiber3D(canvas) {
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' })
+          || canvas.getContext('experimental-webgl');
+  if (!gl) return false;
+  const hero = canvas.parentElement;
+
+  /* — shaders — */
+  const VS = `
+    attribute vec3 aPos;
+    attribute float aPhase;
+    attribute float aSize;
+    attribute float aKind;
+    uniform float uTime;
+    uniform vec2 uRot;
+    uniform vec2 uRes;
+    uniform float uDpr;
+    varying float vAlpha;
+    varying float vKind;
+    void main() {
+      vec3 p = aPos;
+      float t = uTime * 0.55 + aPhase;
+      // oscillation douce propre a chaque noeud
+      p += 0.07 * vec3(
+        sin(t * 1.1 + aPhase),
+        sin(t * 0.9 + aPhase * 1.7),
+        sin(t * 1.3 + aPhase * 0.6));
+      // rotation lente + parallaxe souris
+      float ry = uTime * 0.06 + uRot.x;
+      float rx = uRot.y + 0.18;
+      float cy = cos(ry), sy = sin(ry);
+      p = vec3(p.x * cy - p.z * sy, p.y, p.x * sy + p.z * cy);
+      float cx = cos(rx), sx = sin(rx);
+      p = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
+      float zc = p.z + 3.6;
+      float f = 1.55;
+      float aspect = uRes.x / max(uRes.y, 1.0);
+      gl_Position = vec4(p.x * f / (zc * aspect), p.y * f / zc, 0.0, 1.0);
+      gl_PointSize = aSize * uDpr * 26.0 / zc;
+      // scintillement type signal
+      vAlpha = 0.45 + 0.4 * sin(uTime * 1.6 + aPhase * 3.1);
+      vKind = aKind;
+    }`;
+  const FS = `
+    precision mediump float;
+    varying float vAlpha;
+    varying float vKind;
+    uniform vec3 uColA;
+    uniform vec3 uColB;
+    uniform float uPoint;
+    uniform float uLineAlpha;
+    void main() {
+      vec3 col = mix(uColA, uColB, vKind);
+      float a = vAlpha;
+      if (uPoint > 0.5) {
+        vec2 d = gl_PointCoord - vec2(0.5);
+        float r = length(d);
+        if (r > 0.5) discard;
+        a *= smoothstep(0.5, 0.05, r);
+      } else {
+        a = uLineAlpha;
+      }
+      gl_FragColor = vec4(col, a);
+    }`;
+
+  function shader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.warn('shader:', gl.getShaderInfoLog(s));
+      return null;
+    }
+    return s;
+  }
+  const vs = shader(gl.VERTEX_SHADER, VS);
+  const fs = shader(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return false;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+  gl.useProgram(prog);
+
+  const A = {
+    pos: gl.getAttribLocation(prog, 'aPos'),
+    phase: gl.getAttribLocation(prog, 'aPhase'),
+    size: gl.getAttribLocation(prog, 'aSize'),
+    kind: gl.getAttribLocation(prog, 'aKind'),
+  };
+  const U = {
+    time: gl.getUniformLocation(prog, 'uTime'),
+    rot: gl.getUniformLocation(prog, 'uRot'),
+    res: gl.getUniformLocation(prog, 'uRes'),
+    dpr: gl.getUniformLocation(prog, 'uDpr'),
+    colA: gl.getUniformLocation(prog, 'uColA'),
+    colB: gl.getUniformLocation(prog, 'uColB'),
+    point: gl.getUniformLocation(prog, 'uPoint'),
+    lineAlpha: gl.getUniformLocation(prog, 'uLineAlpha'),
+  };
+
+  /* — geometrie : nuage de noeuds, topologie fixe — */
+  const mobile = isMobileWidth();
+  const N = mobile ? 70 : 130;
+  const pos = new Float32Array(N * 3);
+  const meta = new Float32Array(N * 3); // phase, size, kind
+  for (let i = 0; i < N; i++) {
+    pos[i * 3] = (Math.random() * 2 - 1) * 1.55;
+    pos[i * 3 + 1] = (Math.random() * 2 - 1) * 0.95;
+    pos[i * 3 + 2] = (Math.random() * 2 - 1) * 1.1;
+    meta[i * 3] = Math.random() * Math.PI * 2;      // phase
+    meta[i * 3 + 1] = 0.6 + Math.random() * 1.1;    // taille
+    meta[i * 3 + 2] = Math.random() < 0.16 ? 1 : 0; // 16% ambre
+  }
+  // liaisons calculees UNE fois (le nuage tourne rigidement)
+  const pairs = [];
+  const LINK = mobile ? 0.62 : 0.58;
+  const perNode = new Array(N).fill(0);
+  for (let i = 0; i < N; i++) {
+    for (let j = i + 1; j < N; j++) {
+      if (perNode[i] >= 4 || perNode[j] >= 4) continue;
+      const dx = pos[i * 3] - pos[j * 3];
+      const dy = pos[i * 3 + 1] - pos[j * 3 + 1];
+      const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
+      if (dx * dx + dy * dy + dz * dz < LINK * LINK) {
+        pairs.push(i, j);
+        perNode[i]++; perNode[j]++;
+      }
+    }
+  }
+
+  const posBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(A.pos);
+  gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 0, 0);
+
+  const metaBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, metaBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, meta, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(A.phase);
+  gl.vertexAttribPointer(A.phase, 1, gl.FLOAT, false, 12, 0);
+  gl.enableVertexAttribArray(A.size);
+  gl.vertexAttribPointer(A.size, 1, gl.FLOAT, false, 12, 4);
+  gl.enableVertexAttribArray(A.kind);
+  gl.vertexAttribPointer(A.kind, 1, gl.FLOAT, false, 12, 8);
+
+  const idxBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(pairs), gl.STATIC_DRAW);
+
+  /* — couleurs selon le theme — */
+  function rgb255(v, fallback) {
+    const m = v.split(',').map(x => parseFloat(x) / 255);
+    return m.length === 3 && m.every(x => !isNaN(x)) ? m : fallback;
+  }
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    const a = rgb255(cs.getPropertyValue('--accent-rgb'), [0.16, 0.88, 0.96]);
+    const b = rgb255(cs.getPropertyValue('--accent2-rgb'), [0.94, 0.66, 0.2]);
+    gl.uniform3f(U.colA, a[0], a[1], a[2]);
+    gl.uniform3f(U.colB, b[0], b[1], b[2]);
+    const light = document.documentElement.dataset.theme === 'light';
+    gl.uniform1f(U.lineAlpha, light ? 0.16 : 0.13);
+    // blending additif sur fond sombre, normal sur fond clair
+    gl.blendFunc(gl.SRC_ALPHA, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+  }
+  new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  gl.enable(gl.BLEND);
+  gl.clearColor(0, 0, 0, 0);
+
+  /* — interaction souris — */
+  const rot = { x: 0, y: 0, tx: 0, ty: 0 };
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    rot.tx = ((e.clientX - r.left) / r.width - 0.5) * 0.55;
+    rot.ty = ((e.clientY - r.top) / r.height - 0.5) * 0.3;
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { rot.tx = 0; rot.ty = 0; });
+
+  /* — boucle de rendu : 30 fps suffisent — */
+  let running = false, rafId = null, frameNo = 0;
+  let dpr = 1;
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const w = hero.offsetWidth, h = hero.offsetHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(U.res, w, h);
+    gl.uniform1f(U.dpr, dpr);
+  }
+  function frame(now) {
+    if (!running) return;
+    rafId = requestAnimationFrame(frame);
+    if (++frameNo % 2 === 0) return; // ~30 fps
+    rot.x += (rot.tx - rot.x) * 0.04;
+    rot.y += (rot.ty - rot.y) * 0.04;
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(U.time, now / 1000);
+    gl.uniform2f(U.rot, rot.x, rot.y);
+    gl.uniform1f(U.point, 0);
+    gl.drawElements(gl.LINES, pairs.length, gl.UNSIGNED_SHORT, 0);
+    gl.uniform1f(U.point, 1);
+    gl.drawArrays(gl.POINTS, 0, N);
+  }
+  function start() { if (!running) { running = true; rafId = requestAnimationFrame(frame); } }
+  function stop() { running = false; if (rafId) cancelAnimationFrame(rafId); }
+
+  new IntersectionObserver(en => {
+    en[0].isIntersecting && !document.hidden ? start() : stop();
+  }).observe(hero);
+  document.addEventListener('visibilitychange', () => {
+    document.hidden ? stop() : start();
+  });
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); }, { passive: true });
+
+  resize();
+  readColors();
+  return true;
+}
+
+/* ═══ Canvas hero : réseau de fibres (repli 2D) ═══════════════════════════
    Nœuds en dérive lente reliés par des lignes ; des « photons »
    parcourent les liaisons — la lumière dans la fibre. La souris
    éclaire et attire doucement les nœuds proches.
@@ -319,6 +550,8 @@ if (EFFECTS.cursor && finePointer && !reducedMotion) {
   if (!EFFECTS.canvas || reducedMotion) return;
   const canvas = document.getElementById('fiberCanvas');
   if (!canvas) return;
+  // scene 3D WebGL si disponible ; sinon le canvas 2D prend le relais
+  if (EFFECTS.webgl3d && initFiber3D(canvas)) return;
   const ctx = canvas.getContext('2d');
   const hero = canvas.parentElement;
 
